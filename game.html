@@ -337,6 +337,33 @@
       body.embed .masthead, body.embed section.block, body.embed footer, body.embed .home-link, body.embed .home-link-bottom { display: none; }
       body.embed .stage-shell { margin-top: 0; border: none; box-shadow: none; border-radius: 0; }
     </style>
+  <!-- Google Analytics 4 — hidden, no visible counter. Owner devices excluded via ?owner flag. -->
+<script>
+(function(){
+  try{
+    var isOwner=false;
+    try{
+      if(new URLSearchParams(window.location.search).has('owner')){
+        localStorage.setItem('clb_owner','1');
+      }
+      isOwner=localStorage.getItem('clb_owner')==='1';
+    }catch(e){}
+    if(isOwner){
+      window['ga-disable-G-9452DQJF3Q']=true;
+      return;
+    }
+    window.dataLayer=window.dataLayer||[];
+    function gtag(){dataLayer.push(arguments);}
+    window.gtag=gtag;
+    gtag('js',new Date());
+    gtag('config','G-9452DQJF3Q');
+    var s=document.createElement('script');
+    s.async=true;
+    s.src='https://www.googletagmanager.com/gtag/js?id=G-9452DQJF3Q';
+    document.head.appendChild(s);
+  }catch(e){}
+})();
+</script>
   </head>
   <body>
     <div class="wrap">
