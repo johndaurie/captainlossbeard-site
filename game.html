@@ -161,6 +161,15 @@
         flex-wrap: nowrap; overflow-x: auto;
       }
       .stage-shell:fullscreen .keys-hint, .stage-shell:-webkit-full-screen .keys-hint, .stage-shell.pseudo-fullscreen .keys-hint { color: rgba(244, 239, 226, .8); }
+      /* The Captain's quote box (toast) normally sits at the top of the
+         stage — but in fullscreen the floating HUD bar occupies exactly
+         that strip, full width, and painted over it, so the quote text
+         vanished behind the score bar. In fullscreen, drop the toast
+         below the HUD and lift it above the stage so it stays readable. */
+      .stage-shell:fullscreen .toast, .stage-shell:-webkit-full-screen .toast, .stage-shell.pseudo-fullscreen .toast {
+        top: 58px;
+        z-index: 9;
+      }
       /* Touch devices: slimmer buttons in the floating bar, no keyboard hint */
       @media (pointer: coarse) {
         .stage-shell:fullscreen .controls .btn, .stage-shell:-webkit-full-screen .controls .btn, .stage-shell.pseudo-fullscreen .controls .btn { padding: 6px 12px; min-height: 2.3rem; font-size: .92rem; white-space: nowrap; }
