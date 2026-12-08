@@ -306,31 +306,32 @@
       .quotes blockquote { margin: 0 0 8px; font-size: 1.08rem; font-style: italic; }
       .quotes figcaption { color: var(--muted); font-size: .92rem; font-weight: 700; }
 
-      .embed-box {
-        background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px;
-      }
-      .embed-box ol { margin: 8px 0 16px; padding-left: 22px; }
-      .embed-box li { margin-bottom: 6px; }
-      textarea#embedCode {
-        width: 100%; min-height: 96px; resize: vertical;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: .86rem; line-height: 1.45;
-        color: var(--ink); background: var(--panel-2);
-        border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px;
-      }
-      .embed-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
-      .copied { color: var(--sea); font-weight: 800; }
       footer { margin-top: 44px; color: var(--muted); font-size: .95rem; border-top: 1px solid var(--line); padding-top: 14px; }
+
+      /* ---------- Back-to-home links (page chrome) ---------- */
+      .home-link {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: "Alegreya", Georgia, serif;
+        font-weight: 800; font-size: 1.05rem;
+        color: var(--accent-ink); background: var(--accent);
+        border: 1px solid var(--accent); border-radius: 9px;
+        padding: 10px 20px; min-height: 2.75rem;
+        text-decoration: none; cursor: pointer;
+      }
+      .home-link:hover { filter: brightness(1.08); }
+      .home-link:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
+      .home-link-bottom { margin-top: 36px; text-align: center; }
 
       /* Embed mode: when the page is loaded with ?embed=1 inside an iframe,
          show only the game itself. */
       body.embed .wrap { padding: 0; max-width: none; }
-      body.embed .masthead, body.embed section.block, body.embed footer { display: none; }
+      body.embed .masthead, body.embed section.block, body.embed footer, body.embed .home-link, body.embed .home-link-bottom { display: none; }
       body.embed .stage-shell { margin-top: 0; border: none; box-shadow: none; border-radius: 0; }
     </style>
   </head>
   <body>
     <div class="wrap">
+      <a class="home-link" href="https://captainlossbeard.com/">← Back to the home page</a>
       <header class="masthead">
         <h1>Captain Lossbeard: Voyage of the Forgetful Sea</h1>
         <p class="lede">Sail the Captain's ship, haul in doubloons and treasure, and dodge the rocks.
@@ -466,25 +467,7 @@
         </div>
       </section>
 
-      <section class="block" aria-labelledby="add-h">
-        <h2 id="add-h">Add this game to captainlossbeard.com</h2>
-        <div class="embed-box">
-          <p>The whole game is this one page — plain HTML, CSS, and JavaScript in a single file. It runs
-          entirely in the visitor's browser, so playing it costs nothing and needs no accounts, no keys, and no server.</p>
-          <ol>
-            <li>Download the game file below and add it to the site repo next to <b>index.html</b>, keeping the name <b>captain-lossbeard-game.html</b>.</li>
-            <li>Paste the embed code wherever the game should appear on the site.</li>
-            <li>Commit and push as usual — GitHub Pages serves it like any other page.</li>
-          </ol>
-          <label for="embedCode" style="font-weight:800; display:block; margin-bottom:6px;">Embed code</label>
-          <textarea id="embedCode" readonly spellcheck="false">&lt;iframe src="captain-lossbeard-game.html?embed=1" title="Captain Lossbeard — The Game" width="1280" height="920" style="border:0; max-width:100%;" loading="lazy" allowfullscreen&gt;&lt;/iframe&gt;</textarea>
-          <div class="embed-actions">
-            <button class="btn small" id="copyBtn">Copy embed code</button>
-            <button class="btn small" id="downloadBtn">Download the game file</button>
-            <span class="copied" id="copyMsg" role="status"></span>
-          </div>
-        </div>
-      </section>
+      <p class="home-link-bottom"><a class="home-link" href="https://captainlossbeard.com/">← Back to the home page</a></p>
 
       <footer>
         Captain Lossbeard remains a pirate at all times, in all weathers, under all flags. You just lost The Game.
@@ -1797,28 +1780,6 @@
         hold(document.getElementById("rightBtn"), "right");
 
         updateHUD();
-
-        /* ---------------- add-to-website helpers ---------------- */
-        var copyBtn = document.getElementById("copyBtn");
-        var copyMsg = document.getElementById("copyMsg");
-        var embedCode = document.getElementById("embedCode");
-        copyBtn.addEventListener("click", function () {
-          var text = embedCode.value;
-          function done() { copyMsg.textContent = "Copied — paste it into the site where the game should appear."; }
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(done, function () { embedCode.select(); document.execCommand("copy"); done(); });
-          } else { embedCode.select(); document.execCommand("copy"); done(); }
-        });
-        document.getElementById("downloadBtn").addEventListener("click", function () {
-          var html = "<!doctype html>\n" + document.documentElement.outerHTML;
-          var blob = new Blob([html], { type: "text/html" });
-          var url = URL.createObjectURL(blob);
-          var a = document.createElement("a");
-          a.href = url; a.download = "captain-lossbeard-game.html";
-          document.body.appendChild(a); a.click(); a.remove();
-          setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-          copyMsg.textContent = "Downloaded captain-lossbeard-game.html — add it to the site repo next to index.html.";
-        });
       })();
     </script>
   </body>
