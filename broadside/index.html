@@ -1,6 +1,33 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Broadside · Captain Lossbeard</title>
+<!-- Google Analytics 4 - hidden, no visible counter. Owner devices excluded via ?owner flag. -->
+<script>
+(function(){
+  try{
+    var isOwner=false;
+    try{
+      if(new URLSearchParams(window.location.search).has('owner')){
+        localStorage.setItem('clb_owner','1');
+      }
+      isOwner=localStorage.getItem('clb_owner')==='1';
+    }catch(e){}
+    if(isOwner){
+      window['ga-disable-G-9452DQJF3Q']=true;
+      return;
+    }
+    window.dataLayer=window.dataLayer||[];
+    function gtag(){dataLayer.push(arguments);}
+    window.gtag=gtag;
+    gtag('js',new Date());
+    gtag('config','G-9452DQJF3Q');
+    var s=document.createElement('script');
+    s.async=true;
+    s.src='https://www.googletagmanager.com/gtag/js?id=G-9452DQJF3Q';
+    document.head.appendChild(s);
+  }catch(e){}
+})();
+</script>
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 body{margin:0;overflow:hidden;background:#08121a;color:#fff3d2;font-family:Georgia,serif;touch-action:none}

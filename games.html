@@ -178,6 +178,10 @@ footer a{color:var(--red)}
   };
   var selected = null;
   var lastPointer = "mouse";
+  function track(id){
+    try{ if(window.gtag){ gtag('event','play_game',{game:id}); } }catch(e){}
+  }
+  play.addEventListener('click', function(){ track(selected); });
   var img = document.getElementById('pvImg'),
       title = document.getElementById('pvTitle'),
       desc = document.getElementById('pvDesc'),
@@ -208,6 +212,8 @@ footer a{color:var(--red)}
       if(lastPointer === 'touch' && selected !== id){
         e.preventDefault();
         select(id);
+      } else {
+        track(id);
       }
     });
   });
