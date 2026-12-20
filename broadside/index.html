@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Broadside · Captain Lossbeard</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+body{margin:0;overflow:hidden;background:#08121a;color:#fff3d2;font-family:Georgia,serif;touch-action:none}
+canvas,#shade,#hud{position:fixed;inset:0;width:100%;height:100%}
+canvas{cursor:none}
+#shade{background:linear-gradient(90deg,#080c16e8,#110d1655 53%,transparent 78%),linear-gradient(0deg,#040e18ab,transparent 60%);display:flex;align-items:center;padding:6vw;overflow:auto}
+[hidden]{display:none!important}
+section{width:min(56vw,860px);margin:auto 0;text-shadow:0 3px 12px #000}
+h1{font-size:clamp(42px,9.1vw,170px);letter-spacing:-.065em;font-weight:900;line-height:.98;margin:14px 0 20px;text-transform:uppercase;background:linear-gradient(#fffbe5 20%,#ffd397 61%,#dc8542);color:transparent;background-clip:text;-webkit-background-clip:text;text-shadow:none;filter:drop-shadow(0 5px #4a1b0d) drop-shadow(0 6px 15px #13070a)}
+small,button,#hud,#controls{font:800 13px/1.4 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+small{color:#ffce88;display:flex;gap:14px;align-items:center;letter-spacing:.24em}
+small:before,small:after{content:'';height:1px;width:48px;background:currentColor}
+p{max-width:450px;font-size:clamp(17px,1.55vw,24px);line-height:1.45;margin:0 0 26px}
+button{border:1px solid #ffcf87;background:#0c1923df;color:#ffe5b3;border-radius:5px;cursor:pointer;min-height:46px;padding:0 19px;box-shadow:0 3px 12px #09071355;touch-action:none}
+button:active{transform:translateY(2px)}button:hover{filter:brightness(1.15)}
+.gold{background:linear-gradient(#ffe3a5,#eea247);box-shadow:inset 0 0 0 2px #784317,inset 0 0 0 3px #ffe6a3,0 5px 15px #0006;color:#2c170e;min-height:58px;font-size:15px;padding:0 28px}
+#controls{margin-top:20px;letter-spacing:.09em;font-size:11px;color:#f4dcbf}
+#hud{pointer-events:none;text-shadow:0 2px 4px #000;background:linear-gradient(#020b17b3,transparent 16%,transparent 80%,#030916aa)}
+nav,.row,#lower,#tools{display:flex;align-items:center;gap:12px}
+nav,#lower{position:absolute;left:3vw;right:3vw;justify-content:space-between}
+nav{top:22px;padding-right:122px}
+#tools{position:fixed;top:20px;right:3vw}
+#tools button{width:46px;padding:0;border-radius:50%;border-color:#ffdf9d88}
+svg{width:22px;height:22px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2;fill:none;vertical-align:middle}
+#lower{bottom:max(18px,env(safe-area-inset-bottom))}
+#burst{pointer-events:auto;min-height:58px;letter-spacing:.06em;background:linear-gradient(#9e3824,#5d1e1b);box-shadow:inset 0 0 0 3px #401012,0 3px 18px #0007}
+#burst:disabled{background:#101827ad;border-color:#999;color:#bbb;box-shadow:none}
+#burst span{display:block;font-size:10px;letter-spacing:.15em;color:#ffc082}
+#hull{display:flex;gap:4px;margin-top:5px;transform:skew(-14deg)}
+#hull i{width:clamp(13px,2vw,35px);height:11px;background:#ffcc78;box-shadow:0 1px 5px #000b}
+#points{font: bold 23px Georgia;letter-spacing:.04em}
+#round{position:absolute;left:50%;transform:translateX(-50%);text-align:center;color:#ffe3ab;white-space:nowrap}
+#help{padding:0 16px;letter-spacing:.06em}
+#desc{white-space:pre-line}
+@media(max-width:720px) and (orientation:portrait){
+#shade{align-items:flex-end;background:linear-gradient(0deg,#030b16 3%,#09111fdd 35%,transparent 74%);padding:6vw 6vw 7vh}
+section{width:100%;margin:0}h1{font-size:15.5vw;margin:10px 0 16px}small{font-size:10px;gap:9px}p{font-size:17px;margin-bottom:18px}
+#controls{font-size:10px}.gold{font-size:13px;padding:0 16px;min-height:50px}#help{font-size:11px}
+nav{padding-right:96px;top:15px}#tools{top:12px;gap:7px}#tools button{width:39px;min-height:39px}
+#round{top:49px;font-size:11px}#points{font-size:18px}#hud{font-size:10px}#burst{padding:0 12px;font-size:12px}#lower{bottom:max(12px,env(safe-area-inset-bottom))}
+}
+@media(max-height:530px){#shade{padding:4vw}section{width:70vw}h1{font-size:8vw;margin:6px 0 10px}p{font-size:15px;margin-bottom:12px}#controls{margin-top:10px}small{font-size:10px}.gold,#burst{min-height:44px;font-size:12px}#tools,nav{top:8px}#lower{bottom:8px}#tools button{min-height:36px;width:36px}}
+
+#port{position:fixed;inset:0;overflow:auto;background:#030916c9;backdrop-filter:blur(7px);display:flex;padding:60px 5vw 30px}
+#port article{margin:auto;width:min(830px,100%)}
+h2{font-size:clamp(34px,5vw,70px);margin:12px 0;color:#ffe6ae}
+#choices{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+#choices button{padding:14px;text-align:left;letter-spacing:.04em}
+#choices span{display:block;text-transform:none;color:#fff;font-weight:400;margin-top:4px}
+#choices button:disabled{opacity:.48;cursor:default}
+#words{max-width:660px;font-size:18px}
+#scatter{pointer-events:auto;min-height:52px;letter-spacing:.05em}
+#scatter:disabled{color:#b8c6cc;border-color:#93a3ae}
+#chain{position:absolute;left:0;bottom:68px}
+#chart{margin-top:14px;border:none;background:none;box-shadow:none;padding:0;text-decoration:underline;text-underline-offset:5px}
+nav{padding-right:180px}
+#round{font-size:12px}
+#hull i{width:clamp(8px,1.25vw,21px)}
+@media(max-width:900px){#round{top:52px;font-size:10px}nav{padding-right:145px}#tools{gap:6px}#tools button{width:39px;min-height:39px}#points{font-size:16px}#scatter{padding:0 10px;font-size:11px}#choices button{font-size:11px;padding:10px}#port{padding-top:72px}#words{font-size:15px}#hull{gap:2px}#hull i{width:7px}#controls{margin-top:12px}}
+@media(max-height:520px){#round{top:0}nav{padding-right:150px}#round{left:45%}#chart{margin:0;min-height:32px}#scatter{min-height:43px}}
+@media(max-width:360px){#hull i{width:5px}#burst{font-size:10px}nav{padding-right:133px}}
+#difficulty{font-size:11px;letter-spacing:.07em;min-height:36px;margin-left:14px;padding:0 10px}#difficulty[aria-pressed=true]{color:#ffa17b;border-color:#f85}#scatter:enabled{color:#acffff;border-color:#60efff;box-shadow:0 0 18px #00dcff55}#scatter:disabled{color:white;background:#082837} @media(max-width:420px){#chart,#difficulty{font-size:10px}} </style></head>
+<body>
+<canvas id="sea" aria-label="Battlefield. Press and hold on a ship or incoming fireball to shoot."></canvas>
+<div id="hud" hidden><nav><div>Hull<div id="hull"></div></div><div id="round"></div><div id="points"></div></nav>
+<div id="lower"><button id="scatter">Chain shot</button><div id="chain"></div><button id="burst">I lost The Game<span>Fire broadside · Space</span></button></div></div>
+<div id="shade"><section><small id="label">Captain Lossbeard’s</small><h1 id="title">Broadside</h1>
+<p id="desc">Hunt the ghost fleet across three seas. Upgrade your guns and face the Kraken.</p>
+<div class="row"><button class="gold" id="play" disabled>Loading…</button><button id="help">How to play</button></div>
+<div id="controls">Hold to fire &nbsp; · &nbsp; Drag to aim &nbsp; · &nbsp; 12 levels · 36 waves</div><button id="chart">Select level</button><button id="difficulty">Difficulty · Captain</button></section></div>
+<div id="port" hidden><article><small>Captain’s log</small><h2 id="portTitle"></h2><p id="words"></p><div id="choices"></div><button id="return">Back</button></article></div>
+<div id="tools"><button id="music" aria-label="Mute music"><svg viewBox="0 0 24 24"><path d="M8 17V6L20 3V14M8 10L20 7"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/><path id="slash" d="M3 3L21 21"/></svg></button><button id="sound" aria-label="Mute effects"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path id="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button><button id="pause" hidden aria-label="Pause"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></svg></button></div>
+<script src="battle.js"></script></body></html>

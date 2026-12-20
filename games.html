@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Captain&rsquo;s Games · You Just Lost The Game</title>
+<meta name="description" content="Both of Captain Lossbeard's games in one place: Broadside, the cannon battle across three seas, and Voyage of the Forgetful Sea, the memory mini game. Free, in your browser." />
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Mountains+of+Christmas:wght@400;700&display=swap" rel="stylesheet" />
+<!-- Google Analytics 4 — hidden, no visible counter. Owner devices excluded via ?owner flag. -->
+<script>
+(function(){
+  try{
+    var isOwner=false;
+    try{
+      if(new URLSearchParams(window.location.search).has('owner')){
+        localStorage.setItem('clb_owner','1');
+      }
+      isOwner=localStorage.getItem('clb_owner')==='1';
+    }catch(e){}
+    if(isOwner){
+      window['ga-disable-G-9452DQJF3Q']=true;
+      return;
+    }
+    window.dataLayer=window.dataLayer||[];
+    function gtag(){dataLayer.push(arguments);}
+    window.gtag=gtag;
+    gtag('js',new Date());
+    gtag('config','G-9452DQJF3Q');
+    var s=document.createElement('script');
+    s.async=true;
+    s.src='https://www.googletagmanager.com/gtag/js?id=G-9452DQJF3Q';
+    document.head.appendChild(s);
+  }catch(e){}
+})();
+</script>
+<style>
+:root{
+  --bg:#f4ead3; --bg2:#eee0c3; --panel:#fdf7e6; --panel2:#f6ecd2;
+  --ink:#2d2013; --body:#4a3823; --muted:#8a7355; --line:#d9c69e; --line2:#bfa678;
+  --red:#7c2128; --red-bright:#96262e; --gold:#8a6d1f; --seal:#7c2128;
+  --radius:4px;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--body);font-family:"IM Fell English",Georgia,serif;line-height:1.65;overflow-x:clip;font-size:17.5px;
+  background-color:var(--bg);
+  background-image:radial-gradient(ellipse at 18% 8%,rgba(138,109,31,.10),transparent 55%),radial-gradient(ellipse at 85% 30%,rgba(124,33,40,.06),transparent 50%),radial-gradient(ellipse at 50% 90%,rgba(138,109,31,.08),transparent 60%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.inscription{background:var(--ink);color:#f3e7cb;font-size:13.5px;letter-spacing:.04em}
+.inscription .wrap{display:flex;flex-wrap:wrap;gap:4px 28px;justify-content:space-between;padding-top:7px;padding-bottom:7px}
+nav{border-bottom:3px double var(--line2);background:rgba(253,247,230,.75)}
+.nav-inner{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;justify-content:space-between}
+.logo{font-family:"IM Fell English SC",serif;font-size:22px;color:var(--ink);text-decoration:none}
+.logo span{color:var(--red)}
+.nav-links{display:flex;flex-wrap:wrap;gap:6px 20px}
+.nav-links a{color:var(--body);text-decoration:none;font-size:16.5px}
+.nav-links a:hover{color:var(--red);text-decoration:underline}
+header.page{padding:44px 0 8px;text-align:center}
+.kicker{font-family:"Mountains of Christmas","Great Vibes",cursive;font-size:26px;color:var(--red);margin:0 0 2px}
+h1{font-family:"IM Fell English SC",serif;font-weight:400;font-size:clamp(38px,6.4vw,58px);line-height:1.08;margin:0 0 10px;color:var(--ink)}
+.lede{max-width:62ch;margin:0 auto;color:var(--body)}
+.hint{max-width:62ch;margin:10px auto 0;color:var(--muted);font-style:italic;font-size:16px}
+main{padding:26px 0 54px}
+.select{display:grid;grid-template-columns:minmax(250px,340px) 1fr;gap:26px;align-items:start}
+.game-list{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none}
+.game-entry{display:block;width:100%;text-align:left;background:var(--panel);border:2px solid var(--line2);border-radius:var(--radius);
+  padding:16px 18px 13px;cursor:pointer;text-decoration:none;color:var(--ink);
+  font-family:"IM Fell English SC",serif;font-size:clamp(21px,2.6vw,26px);line-height:1.2;
+  box-shadow:0 2px 0 rgba(45,32,19,.12);transition:border-color .15s,background .15s,transform .1s}
+.game-entry .tag{display:block;font-family:"IM Fell English",serif;font-size:15.5px;color:var(--muted);margin-top:5px;line-height:1.45}
+.game-entry .new{display:inline-block;font-family:"IM Fell English",serif;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;
+  background:var(--red);color:#fdf7e6;border-radius:3px;padding:2px 8px;margin-bottom:8px}
+.game-entry:hover{border-color:var(--gold)}
+.game-entry:active{transform:translateY(1px)}
+.game-entry.selected{border-color:var(--red);background:var(--panel2);box-shadow:0 0 0 1px var(--red),0 3px 0 rgba(45,32,19,.15)}
+.game-entry:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.preview{background:var(--panel);border:2px solid var(--line2);border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 18px rgba(45,32,19,.12)}
+.preview figure{margin:0;background:#0a141f}
+.preview img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.preview-body{padding:20px 24px 24px}
+.preview h2{font-family:"IM Fell English SC",serif;font-weight:400;font-size:clamp(26px,3.6vw,34px);margin:0 0 8px;color:var(--ink)}
+.preview p{margin:0 0 12px;max-width:64ch}
+.preview .meta{color:var(--muted);font-style:italic;font-size:16px;margin:0 0 18px}
+.btn{display:inline-block;background:var(--red);color:#fdf7e6;border:2px solid var(--red);border-radius:var(--radius);
+  font-family:"IM Fell English SC",serif;font-size:19px;text-decoration:none;padding:10px 26px;cursor:pointer}
+.btn:hover{background:var(--red-bright);border-color:var(--red-bright)}
+footer{border-top:3px double var(--line2);padding:20px 0 30px;text-align:center;color:var(--muted);font-size:15.5px}
+footer a{color:var(--red)}
+@media (max-width:760px){
+  .select{grid-template-columns:1fr}
+  .preview{order:2}
+}
+</style>
+</head>
+<body>
+<div class="inscription"><div class="wrap"><span><b>The Daily Loss</b> · The Captain&rsquo;s Games</span><span>Two games aboard</span><span>No refunds</span></div></div>
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="index.html">You Just Lost <span>The Game</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a><a href="games.html">Games</a><a href="game.html">Voyage of the Forgetful Sea</a><a href="broadside/">Broadside</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page">
+  <div class="wrap">
+    <p class="kicker">Captain Lossbeard presents</p>
+    <h1>Choose Yer Game</h1>
+    <p class="lede">Two games sail under the Captain&rsquo;s flag. Pick one from the ship&rsquo;s manifest and have a look at her before ye commit — then step aboard and play, free, right in yer browser.</p>
+    <p class="hint">On a computer, hover over a name to preview her. On a phone, tap a name once to preview, and tap again to play.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="select">
+      <ul class="game-list" id="gameList">
+        <li>
+          <a class="game-entry" href="broadside/" data-game="broadside">
+            <span class="new">New aboard</span>
+            Broadside
+            <span class="tag">Chain Shot edition — a cannon battle across three seas</span>
+          </a>
+        </li>
+        <li>
+          <a class="game-entry" href="game.html" data-game="voyage">
+            Voyage of the Forgetful Sea
+            <span class="tag">The Captain&rsquo;s memory mini game</span>
+          </a>
+        </li>
+      </ul>
+
+      <section class="preview" aria-live="polite">
+        <figure><img id="pvImg" src="broadside/ship.webp" alt="Captain Lossbeard's ship at sea, cannons ready" /></figure>
+        <div class="preview-body">
+          <h2 id="pvTitle">Broadside — Chain Shot Edition</h2>
+          <p id="pvDesc">Fight through 36 waves across three seas, rescue the crew and face the Kraken. Saying &ldquo;I lost The Game&rdquo; fires every cannon at once. Can you survive without saying it?</p>
+          <p class="meta" id="pvMeta">Hold and drag to fire · Chain Shot on Q · Broadside on Space · Captain or Ruthless mode</p>
+          <a class="btn" id="pvPlay" href="broadside/">Play Broadside &rarr;</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Both games are free and play in yer browser — no sign-up, no download. Ye will lose The Game. That&rsquo;s the point.<br />
+    <a href="index.html">Back to the homepage</a> · <a href="https://captainlossbeard.com/?owner">captainlossbeard.com</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var GAMES = {
+    broadside: {
+      title: "Broadside — Chain Shot Edition",
+      desc: "Fight through 36 waves across three seas, rescue the crew and face the Kraken. Saying \u201CI lost The Game\u201D fires every cannon at once. Can you survive without saying it?",
+      meta: "Hold and drag to fire · Chain Shot on Q · Broadside on Space · Captain or Ruthless mode",
+      img: "broadside/ship.webp",
+      alt: "Captain Lossbeard's ship at sea, cannons ready",
+      href: "broadside/",
+      play: "Play Broadside \u2192"
+    },
+    voyage: {
+      title: "Voyage of the Forgetful Sea",
+      desc: "Sail the Captain\u2019s ship, haul in doubloons and treasure, dodge the rocks and cannonballs — and whatever ye do, don\u2019t catch a thought of The Game.",
+      meta: "The Captain\u2019s memory mini game · plays right in yer browser",
+      img: "game-share.jpg",
+      alt: "Captain Lossbeard at the helm on the Voyage of the Forgetful Sea",
+      href: "game.html",
+      play: "Play the Mini Game \u2192"
+    }
+  };
+  var selected = null;
+  var lastPointer = "mouse";
+  var img = document.getElementById('pvImg'),
+      title = document.getElementById('pvTitle'),
+      desc = document.getElementById('pvDesc'),
+      meta = document.getElementById('pvMeta'),
+      play = document.getElementById('pvPlay');
+  var entries = Array.prototype.slice.call(document.querySelectorAll('.game-entry'));
+
+  function select(id){
+    if(selected === id) return;
+    selected = id;
+    var g = GAMES[id];
+    img.src = g.img; img.alt = g.alt;
+    title.textContent = g.title;
+    desc.textContent = g.desc;
+    meta.textContent = g.meta;
+    play.href = g.href; play.textContent = g.play;
+    entries.forEach(function(e){ e.classList.toggle('selected', e.getAttribute('data-game') === id); });
+  }
+
+  entries.forEach(function(entry){
+    var id = entry.getAttribute('data-game');
+    entry.addEventListener('pointerdown', function(e){ lastPointer = e.pointerType || lastPointer; });
+    entry.addEventListener('pointerenter', function(e){
+      if(e.pointerType === 'mouse' || e.pointerType === 'pen') select(id);
+    });
+    entry.addEventListener('focus', function(){ select(id); });
+    entry.addEventListener('click', function(e){
+      if(lastPointer === 'touch' && selected !== id){
+        e.preventDefault();
+        select(id);
+      }
+    });
+  });
+
+  select('broadside');
+})();
+</script>
+</body>
+</html>
