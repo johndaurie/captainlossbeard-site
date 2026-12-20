@@ -78,7 +78,8 @@ main{padding:26px 0 54px}
 .game-entry.selected{border-color:var(--red);background:var(--panel2);box-shadow:0 0 0 1px var(--red),0 3px 0 rgba(45,32,19,.15)}
 .game-entry:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .preview{background:var(--panel);border:2px solid var(--line2);border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 18px rgba(45,32,19,.12)}
-.preview figure{margin:0;background:#0a141f}
+.preview figure{margin:0;aspect-ratio:16/9;background:#0a141f;overflow:hidden}
+.preview figure img,.preview figure video{width:100%;height:100%;object-fit:cover;display:block}
 .preview img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .preview-body{padding:20px 24px 24px}
 .preview h2{font-family:"IM Fell English SC",serif;font-weight:400;font-size:clamp(26px,3.6vw,34px);margin:0 0 8px;color:var(--ink)}
@@ -135,7 +136,7 @@ footer a{color:var(--red)}
       </ul>
 
       <section class="preview" aria-live="polite">
-        <figure><img id="pvImg" src="broadside/ship.webp" alt="Captain Lossbeard's ship at sea, cannons ready" /></figure>
+        <figure><video id="pvVideo" src="broadside-preview.mp4" poster="broadside-poster.jpg" muted loop playsinline autoplay preload="auto" aria-label="Gameplay footage from Broadside"></video></figure>
         <div class="preview-body">
           <h2 id="pvTitle">Broadside — Chain Shot Edition</h2>
           <p id="pvDesc">Fight through 36 waves across three seas, rescue the crew and face the Kraken. Saying &ldquo;I lost The Game&rdquo; fires every cannon at once. Can you survive without saying it?</p>
@@ -161,8 +162,9 @@ footer a{color:var(--red)}
       title: "Broadside — Chain Shot Edition",
       desc: "Fight through 36 waves across three seas, rescue the crew and face the Kraken. Saying \u201CI lost The Game\u201D fires every cannon at once. Can you survive without saying it?",
       meta: "Hold and drag to fire · Chain Shot on Q · Broadside on Space · Captain or Ruthless mode",
-      img: "broadside/ship.webp",
-      alt: "Captain Lossbeard's ship at sea, cannons ready",
+      video: "broadside-preview.mp4",
+      poster: "broadside-poster.jpg",
+      alt: "Gameplay footage from Broadside",
       href: "broadside/",
       play: "Play Broadside \u2192"
     },
@@ -170,8 +172,9 @@ footer a{color:var(--red)}
       title: "Voyage of the Forgetful Sea",
       desc: "Sail the Captain\u2019s ship, haul in doubloons and treasure, dodge the rocks and cannonballs — and whatever ye do, don\u2019t catch a thought of The Game.",
       meta: "The Captain\u2019s memory mini game · plays right in yer browser",
-      img: "game-share.jpg",
-      alt: "Captain Lossbeard at the helm on the Voyage of the Forgetful Sea",
+      video: "voyage-preview.mp4",
+      poster: "voyage-poster.jpg",
+      alt: "Gameplay footage from Voyage of the Forgetful Sea",
       href: "game.html",
       play: "Play the Mini Game \u2192"
     }
@@ -182,7 +185,7 @@ footer a{color:var(--red)}
     try{ if(window.gtag){ gtag('event','play_game',{game:id}); } }catch(e){}
   }
   play.addEventListener('click', function(){ track(selected); });
-  var img = document.getElementById('pvImg'),
+  var vid = document.getElementById('pvVideo'),
       title = document.getElementById('pvTitle'),
       desc = document.getElementById('pvDesc'),
       meta = document.getElementById('pvMeta'),
@@ -193,7 +196,11 @@ footer a{color:var(--red)}
     if(selected === id) return;
     selected = id;
     var g = GAMES[id];
-    img.src = g.img; img.alt = g.alt;
+    if(vid.getAttribute('src') !== g.video){ vid.src = g.video; }
+    vid.poster = g.poster;
+    vid.setAttribute('aria-label', g.alt);
+    var p = vid.play();
+    if(p && p.catch){ p.catch(function(){}); }
     title.textContent = g.title;
     desc.textContent = g.desc;
     meta.textContent = g.meta;
