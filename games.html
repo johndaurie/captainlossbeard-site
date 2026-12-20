@@ -184,13 +184,13 @@ footer a{color:var(--red)}
   function track(id){
     try{ if(window.gtag){ gtag('event','play_game',{game:id}); } }catch(e){}
   }
-  play.addEventListener('click', function(){ track(selected); });
   var vid = document.getElementById('pvVideo'),
       title = document.getElementById('pvTitle'),
       desc = document.getElementById('pvDesc'),
       meta = document.getElementById('pvMeta'),
       play = document.getElementById('pvPlay');
   var entries = Array.prototype.slice.call(document.querySelectorAll('.game-entry'));
+  play.addEventListener('click', function(){ track(selected); });
 
   function select(id){
     if(selected === id) return;
