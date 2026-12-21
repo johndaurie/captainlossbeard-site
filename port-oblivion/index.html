@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Captain Lossbeard • Port Oblivion</title>
+<!-- Google Analytics 4 - hidden, no visible counter. Owner devices excluded via ?owner flag. -->
+<script>
+(function(){
+  try{
+    var isOwner=false;
+    try{
+      if(new URLSearchParams(window.location.search).has('owner')){
+        localStorage.setItem('clb_owner','1');
+      }
+      isOwner=localStorage.getItem('clb_owner')==='1';
+    }catch(e){}
+    if(isOwner){
+      window['ga-disable-G-9452DQJF3Q']=true;
+      return;
+    }
+    window.dataLayer=window.dataLayer||[];
+    function gtag(){dataLayer.push(arguments);}
+    window.gtag=gtag;
+    gtag('js',new Date());
+    gtag('config','G-9452DQJF3Q');
+    var s=document.createElement('script');
+    s.async=true;
+    s.src='https://www.googletagmanager.com/gtag/js?id=G-9452DQJF3Q';
+    document.head.appendChild(s);
+  }catch(e){}
+})();
+</script>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}body{background:#101924;margin:0;color:#fff0ce;overflow:hidden;font:16px Georgia,serif}
+[hidden]{display:none!important}#screen,#cover,#hud,#hit{position:fixed;inset:0;width:100%;height:100%}
+#cover{display:flex;align-items:center;background:linear-gradient(90deg,#070f1af5,#080b15a1 36%,transparent 72%),url(cover.webp) center/cover;padding:6vw;overflow:auto;touch-action:pan-y;z-index:2}
+section{max-width:56vw;margin:auto 0}h1{font-size:clamp(70px,9.2vw,158px);line-height:.85;letter-spacing:-.06em;margin:23px 0;text-shadow:0 5px #63251b,0 6px 24px #090e15}i{color:#ffc15d}
+p{white-space:pre-line;font-size:clamp(16px,1.45vw,21px);line-height:1.47;text-shadow:0 2px 4px black;max-width:430px}small,button,#hud{font:bold 12px/1.4 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+small{letter-spacing:.26em;color:#ffd38a}button{background:#0c1e29ed;border:1px solid #ffc67399;color:#fff0ce;border-radius:6px;padding:13px 17px;cursor:pointer;pointer-events:auto}button:hover{filter:brightness(1.2)}button:active{transform:scale(.95)}button:disabled{opacity:.67}
+.primary{background:linear-gradient(#ffdb86,#f0a239);color:#221619;border:2px solid #f9c269;box-shadow:inset 0 0 0 2px #9c511b;padding:16px 26px;margin-right:9px}
+#hud,#hit{pointer-events:none;text-shadow:0 1px 3px #000}
+#stats,#mission,#buttons,#pad,#radar,#tools,#msg,#tip{position:absolute}
+#stats,#mission,#msg,#tip{background:#07141de6;padding:12px 16px;border-radius:5px;border-left:3px solid #ffbf58}
+#stats{top:18px;left:20px;width:170px}#bar{margin:6px 0;background:#5c3833;height:7px}#life{height:100%;background:#56d5ac}
+#heat{color:#ff9261}#mission{top:18px;left:50%;transform:translateX(-50%);text-align:center;width:max-content;max-width:46vw}
+#task{display:block;font:17px/1.3 Georgia;text-transform:none;letter-spacing:0}#chapter,#gold{color:#ffd487}
+#tools{right:18px;top:18px;display:flex;gap:6px}#tools button{padding:10px}
+#buttons{bottom:24px;right:20px;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#buttons button{min-height:52px;padding:7px 13px}#attack{background:#a22f1d}#act{background:#ffca6e;color:#281708}
+#pad{bottom:26px;left:28px;width:116px;height:116px;border-radius:50%;background:#08132565;border:2px solid #fff8;pointer-events:auto}
+#nub{pointer-events:none;width:46px;height:46px;border-radius:50%;background:#ffe4abbb;position:absolute;top:33px;left:33px}
+#radar{left:20px;top:124px;width:156px;border-radius:50%;border:3px solid #f7c67f;box-shadow:0 2px 13px #0007}
+#msg,#tip{left:50%;transform:translateX(-50%);text-align:center;max-width:65vw}#msg{top:22%;font:18px Georgia;text-transform:none;letter-spacing:0}#tip{bottom:22px;font-size:10px}
+#hit{box-shadow:inset 0 0 80px #d21d09;opacity:0}
+@media(pointer:fine){#pad{display:none}#radar{top:auto;bottom:20px}}
+@media(max-width:910px){#tip{display:none}#stats{top:9px;left:9px;width:129px;padding:7px;font-size:10px}#tools{right:8px;top:9px}#tools button{font-size:10px;padding:9px}#radar{width:100px;left:10px;top:90px}#mission{padding:7px;top:9px;font-size:10px}#task{font-size:14px}#buttons{right:12px;bottom:18px}#buttons button{font-size:10px;min-height:46px;padding:5px 9px}#pad{left:15px;bottom:17px}#msg{font-size:15px;top:29%}}
+@media(orientation:portrait){#cover{align-items:flex-end;background:linear-gradient(0deg,#050e18 3%,#09131dbd 42%,transparent 74%),url(cover.webp) 73% center/cover;padding-bottom:7vh}section{max-width:100%;margin:0}h1{font-size:16vw;margin:15px 0}#mission{top:90px;left:auto;right:10px;transform:none;max-width:64vw}#msg{top:26%;width:80%}#buttons{gap:5px}#tools button{min-height:40px}button{font-size:11px}}
+@media(max-height:540px){#cover{padding:3vw}h1{font-size:13vh;margin:10px 0}p{font-size:14px}#pad{transform:scale(.8);transform-origin:bottom left}#radar{width:80px}#msg{top:24%}}
+#fresh{display:block;margin-top:12px;background:#111d26ed;padding:13px 18px;min-height:48px;font-size:12px}section,p{touch-action:pan-y}
+#bearings{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#angle{color:#ffd188}
+#tools{gap:4px}#tools button{padding:10px 8px;letter-spacing:.04em}
+@media(max-width:970px){#tools button{padding:9px 6px;font-size:10px}#mission{max-width:40vw}}
+@media(orientation:portrait){#mission{top:62px;max-width:64vw}#radar{width:93px}#msg{top:auto;bottom:23%;font-size:14px;padding:9px}#pad{bottom:max(21px,env(safe-area-inset-bottom))}#buttons{bottom:max(21px,env(safe-area-inset-bottom))}}
+@media(max-width:370px){#tools button{font-size:9px;padding:6px}#stats{width:112px}}
+@media(max-height:470px) and (orientation:landscape){#pad{bottom:9px}#radar{width:72px;top:81px}#buttons{bottom:9px}#mission{left:48%}#msg{top:21%;padding:6px 10px;font-size:13px}}
+@media(pointer:coarse){#pad{display:block}#tip{display:none}}
+#restart{width:min(100%,410px);background:#081520f5;border:1px solid #c79955;border-radius:12px;padding:clamp(18px,4vw,32px);box-shadow:0 12px 38px #0007;margin:auto 0}
+#restart h2{margin:10px 0;color:#ffcd77;font-size:2rem;line-height:1.1}
+#restart p{margin:12px 0 20px}
+#restart button{min-height:48px;margin:3px 6px 3px 0;padding:13px 15px}
+</style></head>
+<body><canvas id="screen"></canvas><canvas id="bearings"></canvas><div id="hit"></div>
+<div id="hud" hidden><div id="stats">Lossbeard <span id="gold"></span><div id="bar"><div id="life"></div></div><span id="heat"></span></div>
+<canvas id="radar" width="320" height="320"></canvas>
+<div id="mission"><span id="chapter"></span><span id="task"></span></div><div id="tools"><button id="angle" title="Change camera">Follow</button><button id="sound">Sound on</button><button id="pause">Pause</button></div>
+<div id="buttons"><button id="loss">I lost · Q</button><button id="act">Use · E</button><button id="run">Sprint</button><button id="attack">Cutlass</button></div>
+<div id="pad"><div id="nub"></div></div><div id="msg" hidden></div><div id="tip">WASD move · Drag to look · Shift sprint · Space attack</div></div>
+<div id="cover"><section id="menu"><small id="tag">Captain Lossbeard</small><h1 id="heading">Port<br><i>Oblivion</i></h1><p id="story">The Governor has outlawed The Game. Steal his ledger, outrun the watch and remind the whole damned island.</p><button id="play" class="primary" disabled>Loading…</button><button id="how">Controls</button> <button id="fresh" hidden>New game</button></section>
+<section id="restart" hidden role="dialog" aria-labelledby="resetTitle" aria-describedby="resetText">
+<small>Port Oblivion</small><h2 id="resetTitle">Start a new game?</h2>
+<p id="resetText">This will replace your saved voyage on this device and start Mission 1, The Ledger.</p>
+<button id="cancelFresh">Cancel</button><button class="primary" id="startFresh">Start new game</button>
+</section></div>
+<script src="three.min.js"></script><script src="world.js"></script><script src="game.js"></script><script src="camera.js"></script><script src="extras.js"></script></body></html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>The Captain&rsquo;s Games · You Just Lost The Game</title>
-<meta name="description" content="Both of Captain Lossbeard's games in one place: Broadside, the cannon battle across three seas, and Voyage of the Forgetful Sea, the memory mini game. Free, in your browser." />
+<meta name="description" content="All three of Captain Lossbeard's games in one place: Port Oblivion, the 3D adventure where The Game is outlawed; Broadside, the cannon battle across three seas; and Voyage of the Forgetful Sea, the memory mini game. Free, in your browser." />
 <link rel="icon" href="data:," />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -136,12 +136,12 @@ header .kicker::before{content:"\2744  "}
 </style>
 </head>
 <body>
-<div class="inscription"><div class="wrap"><span><b>The Daily Loss</b> · The Captain&rsquo;s Games · The Christmas Edition</span><span>Two games aboard</span><span>No refunds · Merry Christmas</span></div></div>
+<div class="inscription"><div class="wrap"><span><b>The Daily Loss</b> · The Captain&rsquo;s Games · The Christmas Edition</span><span>Three games aboard</span><span>No refunds · Merry Christmas</span></div></div>
 <nav>
   <div class="nav-inner">
     <a class="logo" href="index.html">You Just Lost <span>The Game</span></a>
     <div class="nav-links">
-      <a href="index.html">Home</a><a href="games.html">Games</a><a href="game.html">Voyage of the Forgetful Sea</a><a href="broadside/">Broadside</a>
+      <a href="index.html">Home</a><a href="games.html">Games</a><a href="game.html">Voyage of the Forgetful Sea</a><a href="broadside/">Broadside</a><a href="port-oblivion/">Port Oblivion</a>
     </div>
   </div>
 </nav>
@@ -150,7 +150,7 @@ header .kicker::before{content:"\2744  "}
   <div class="wrap">
     <p class="kicker">Captain Lossbeard presents</p>
     <h1>Choose Yer Game</h1>
-    <p class="lede">Two games sail under the Captain&rsquo;s flag. Pick one from the ship&rsquo;s manifest and have a look at her before ye commit — then step aboard and play, free, right in yer browser.</p>
+    <p class="lede">Three games sail under the Captain&rsquo;s flag. Pick one from the ship&rsquo;s manifest and have a look at her before ye commit — then step aboard and play, free, right in yer browser.</p>
     <p class="hint">On a computer, hover over a name to preview her. On a phone, tap a name once to preview, and tap again to play.</p>
   </div>
 </header>
@@ -160,8 +160,14 @@ header .kicker::before{content:"\2744  "}
     <div class="select">
       <ul class="game-list" id="gameList">
         <li>
-          <a class="game-entry" href="broadside/" data-game="broadside">
+          <a class="game-entry" href="port-oblivion/" data-game="portoblivion">
             <span class="new">New aboard</span>
+            Port Oblivion
+            <span class="tag">A third-person adventure — The Game is outlawed, so steal, sail and shout it anyway</span>
+          </a>
+        </li>
+        <li>
+          <a class="game-entry" href="broadside/" data-game="broadside">
             Broadside
             <span class="tag">Chain Shot edition — a cannon battle across three seas</span>
           </a>
@@ -175,12 +181,12 @@ header .kicker::before{content:"\2744  "}
       </ul>
 
       <section class="preview" aria-live="polite">
-        <figure><video id="pvVideo" src="broadside-preview.mp4" poster="broadside-poster.jpg" muted loop playsinline autoplay preload="auto" aria-label="Gameplay footage from Broadside"></video></figure>
+        <figure><video id="pvVideo" src="port-oblivion-preview.mp4" poster="port-oblivion-poster.jpg" muted loop playsinline autoplay preload="auto" aria-label="Gameplay footage from Port Oblivion"></video></figure>
         <div class="preview-body">
-          <h2 id="pvTitle">Broadside — Chain Shot Edition</h2>
-          <p id="pvDesc">Fight through 36 waves across three seas, rescue the crew and face the Kraken. Saying &ldquo;I lost The Game&rdquo; fires every cannon at once. Can you survive without saying it?</p>
-          <p class="meta" id="pvMeta">Hold and drag to fire · Chain Shot on Q · Broadside on Space · Captain or Ruthless mode</p>
-          <a class="btn" id="pvPlay" href="broadside/">Play Broadside &rarr;</a>
+          <h2 id="pvTitle">Port Oblivion</h2>
+          <p id="pvDesc">The Governor has outlawed The Game. Steal his ledger, outrun the watch, sail the getaway, sink the patrol and break into the Skull Cay vault — then ring the town bell and make the whole island lose. Eight missions, one very illegal sentence.</p>
+          <p class="meta" id="pvMeta">WASD or stick to move · Space cutlass &amp; cannon · E to use · Q to announce &ldquo;I lost The Game&rdquo; — the watch hates it</p>
+          <a class="btn" id="pvPlay" href="port-oblivion/">Play Port Oblivion &rarr;</a>
         </div>
       </section>
     </div>
@@ -189,7 +195,7 @@ header .kicker::before{content:"\2744  "}
 
 <footer>
   <div class="wrap">
-    Both games are free and play in yer browser — no sign-up, no download. Ye will lose The Game. That&rsquo;s the point.<br />
+    All three games are free and play in yer browser — no sign-up, no download. Ye will lose The Game. That&rsquo;s the point.<br />
     <a href="index.html">Back to the homepage</a> · <a href="https://captainlossbeard.com/?owner">captainlossbeard.com</a>
   </div>
 </footer>
@@ -197,6 +203,16 @@ header .kicker::before{content:"\2744  "}
 <script>
 (function(){
   var GAMES = {
+    portoblivion: {
+      title: "Port Oblivion",
+      desc: "The Governor has outlawed The Game. Steal his ledger, outrun the watch, sail the getaway, sink the patrol and break into the Skull Cay vault — then ring the town bell and make the whole island lose. Eight missions, one very illegal sentence.",
+      meta: "WASD or stick to move · Space cutlass & cannon · E to use · Q to announce \u201CI lost The Game\u201D — the watch hates it",
+      video: "port-oblivion-preview.mp4",
+      poster: "port-oblivion-poster.jpg",
+      alt: "Gameplay footage from Port Oblivion",
+      href: "port-oblivion/",
+      play: "Play Port Oblivion \u2192"
+    },
     broadside: {
       title: "Broadside — Chain Shot Edition",
       desc: "Fight through 36 waves across three seas, rescue the crew and face the Kraken. Saying \u201CI lost The Game\u201D fires every cannon at once. Can you survive without saying it?",
@@ -264,7 +280,7 @@ header .kicker::before{content:"\2744  "}
     });
   });
 
-  select('broadside');
+  select('portoblivion');
 })();
 </script>
 <script>
